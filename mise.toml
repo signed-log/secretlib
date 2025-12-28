@@ -1,0 +1,20 @@
+[tools]
+go = "latest"
+"go:github.com/dmarkham/enumer" = "latest"
+golangci-lint = "latest"
+
+[tasks.test-native]
+description = "Run tests for the native backend (Bash/Unix)"
+run = '''
+#!/usr/bin/env bash
+case "$(uname -s)" in
+  Darwin*)          target="./backends/keychain/..." ;;
+  Linux*)           target="./backends/secretservice/..." ;;
+esac
+echo "Running native tests: $target"
+go test -v $target
+'''
+
+[tasks.test-native-windows]
+description = "Run tests for the native backend (Windows PowerShell)"
+run = "go test -v ./backends/wincred/..."
